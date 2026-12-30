@@ -1,0 +1,18 @@
+# Local development config. Run everything from the project root:
+#   PYTHONPATH=src python -m agri_pipeline.cli run --config config/local.yaml
+spark:
+  app_name: agri-market-pipeline
+  master: "local[*]"          # drop this line entirely to run on a cluster
+  shuffle_partitions: 8       # 200 (the default) is silly for data this size
+
+paths:
+  raw_glob: "data/raw/**/*.csv"
+  reference_dir: "data/reference"
+  warehouse: "data/warehouse"   # parquet lake: bronze/ silver/ gold/
+  exports_dir: "exports"        # CSVs for BI tools + markdown reports
+
+quality:
+  min_rows: 50000            # a run that reads fewer rows than this is a broken ingest
+  min_states: 5
+  max_quarantine_pct: 5.0    # >5% rejected rows means the source format changed
+  fail_on_critical: true     # non-zero exit so a scheduler stops the chain
