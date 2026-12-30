@@ -11,8 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replace the tree with the archived project
         run: |
+          mkdir -p /tmp/unpacked
+          tar -xzf publish.tar.gz -C /tmp/unpacked
           find . -maxdepth 1 -mindepth 1 ! -name .git -exec rm -rf {} +
-          tar -xzf publish.tar.gz
+          cp -a /tmp/unpacked/. .
           rm -f publish.tar.gz
       - name: Commit and push
         run: |
